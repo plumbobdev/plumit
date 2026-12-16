@@ -30,7 +30,7 @@ jobs:
   # Everything but the tests: lint (Biome, file sizes, package metadata, the public-tree scan,
   # boundaries, agent files), types, licenses, the build, translations, migrations both ways.
   checks:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.CI_RUNS_ON_DOCKER != '' && fromJSON(vars.CI_RUNS_ON_DOCKER) || 'ubuntu-24.04' }}
     services:
       postgres:
         image: pgvector/pgvector:0.8.7-pg18
@@ -71,7 +71,7 @@ jobs:
   # a busy machine (real processes, browsers, timers), so it runs alone with a retry; a test that
   # passes only on its retry is reported as flaky in the log, never hidden.
   test:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.CI_RUNS_ON_DOCKER != '' && fromJSON(vars.CI_RUNS_ON_DOCKER) || 'ubuntu-24.04' }}
     strategy:
       fail-fast: false
       matrix:
@@ -113,7 +113,7 @@ jobs:
 
   # What the published packages install (production dependencies, on Linux), as a CycloneDX file.
   sbom:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.CI_RUNS_ON_DOCKER != '' && fromJSON(vars.CI_RUNS_ON_DOCKER) || 'ubuntu-24.04' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
@@ -132,7 +132,7 @@ jobs:
   # Someone without this repository: every package published to a throwaway registry, then a
   # product made from it, built, type-checked, migrated and tested (scripts/stranger.mjs).
   stranger:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.CI_RUNS_ON_DOCKER != '' && fromJSON(vars.CI_RUNS_ON_DOCKER) || 'ubuntu-24.04' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
